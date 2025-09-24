@@ -1,0 +1,13 @@
+Brute Force Project - Instructions
+
+1. Install Node.js and Python 3.x on your system.
+2. Open a terminal in the project directory.
+3. Install Node.js dependencies:
+   npm install express
+4. Start the Node.js server:
+   node server.js
+5. Open your browser and go to http://localhost:3000
+6. Use the web interface to enter user info and select websites.
+7. The backend will run the Python brute force script and display results.
+
+Note: The brute force logic in bruteforce.py is for demonstration. Do not use on accounts you do not own or have permission to test.
