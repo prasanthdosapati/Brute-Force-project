@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start - Select Source Outcomes</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 0; }
+        .container { max-width: 440px; margin: 60px auto; background: #fff; padding: 36px 28px; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); }
+        h2 { margin-top: 0; letter-spacing: 1px; font-size: 2rem; }
+        .form-group { margin-bottom: 22px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; letter-spacing: 0.5px; }
+        input[type="text"] { width: 100%; padding: 10px; border: 1.5px solid #b0b0b0; border-radius: 6px; font-size: 1rem; }
+        .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin-bottom: 12px; }
+        .custom-checkbox { position: relative; display: flex; align-items: center; cursor: pointer; font-weight: 500; padding-left: 28px; }
+        .custom-checkbox input { opacity: 0; position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: 0; }
+        .checkmark {
+            position: absolute; left: 0; top: 0; height: 22px; width: 22px; background: #f4f4f4; border: 2px solid #0078d7; border-radius: 6px;
+            transition: background 0.2s, border 0.2s;
+        }
+        .custom-checkbox input:checked ~ .checkmark {
+            background: #0078d7;
+            border-color: #005fa3;
+        }
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+        .custom-checkbox input:checked ~ .checkmark:after {
+            display: block;
+        }
+        .custom-checkbox .checkmark:after {
+            left: 7px; top: 2px; width: 6px; height: 12px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg);
+        }
+        button[type="submit"] { background: #0078d7; color: #fff; border: none; padding: 12px 0; border-radius: 6px; cursor: pointer; font-size: 1.1rem; width: 100%; font-weight: 600; letter-spacing: 1px; margin-top: 10px; }
+        button[type="submit"]:hover { background: #005fa3; }
+        .theme-switch { margin-top: 22px; text-align: center; }
+        .theme-btn { margin-right: 8px; padding: 6px 14px; border: none; border-radius: 4px; cursor: pointer; }
+        .theme-light { background: #f4f4f4; color: #222; }
+        .theme-dark { background: #222; color: #fff; }
+        .theme-blue { background: #0078d7; color: #fff; }
+        #result { margin-top: 24px; font-size: 1rem; min-height: 32px; }
+        .website-label { font-size: 1rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Start</h2>
+        <form id="startForm">
+            <div class="form-group">
+                <label for="userInput">Account Email, User Email, or Phone Number</label>
+                <input type="text" id="userInput" name="userInput" required placeholder="Enter email or phone number">
+            </div>
+            <div class="form-group">
+                <label>Select Social Media Websites</label>
+                <div class="checkbox-group">
+                    <label class="custom-checkbox website-label"> <input type="checkbox" name="socialMedia" value="Facebook"><span class="checkmark"></span> Facebook</label>
+                    <label class="custom-checkbox website-label"> <input type="checkbox" name="socialMedia" value="Instagram"><span class="checkmark"></span> Instagram</label>
+                    <label class="custom-checkbox website-label"> <input type="checkbox" name="socialMedia" value="Twitter"><span class="checkmark"></span> Twitter (X)</label>
+                    <label class="custom-checkbox website-label"> <input type="checkbox" name="socialMedia" value="LinkedIn"><span class="checkmark"></span> LinkedIn</label>
+                    <label class="custom-checkbox website-label"> <input type="checkbox" name="socialMedia" value="Snapchat"><span class="checkmark"></span> Snapchat</label>
+                    <label class="custom-checkbox website-label"> <input type="checkbox" name="socialMedia" value="TikTok"><span class="checkmark"></span> TikTok</label>
+                    <label class="custom-checkbox website-label"> <input type="checkbox" name="socialMedia" value="Reddit"><span class="checkmark"></span> Reddit</label>
+                    <label class="custom-checkbox website-label"> <input type="checkbox" name="socialMedia" value="Pinterest"><span class="checkmark"></span> Pinterest</label>
+                    <label class="custom-checkbox website-label"> <input type="checkbox" name="socialMedia" value="YouTube"><span class="checkmark"></span> YouTube</label>
+                    <label class="custom-checkbox website-label"> <input type="checkbox" name="socialMedia" value="WhatsApp"><span class="checkmark"></span> WhatsApp</label>
+                </div>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+        <div class="theme-switch">
+            <span>Theme:</span>
+            <button class="theme-btn theme-light" onclick="setTheme('light')" type="button">Light</button>
+            <button class="theme-btn theme-dark" onclick="setTheme('dark')" type="button">Dark</button>
+            <button class="theme-btn theme-blue" onclick="setTheme('blue')" type="button">Blue</button>
+        </div>
+        <div id="result" style="margin-top:20px;"></div>
+    </div>
+    <script src="theme.js"></script>
+    <script>
+        document.getElementById('startForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const userInput = document.getElementById('userInput').value;
+            const checkboxes = document.querySelectorAll('input[name="socialMedia"]:checked');
+            const selected = Array.from(checkboxes).map(cb => cb.value);
+            if (!userInput || selected.length === 0) {
+                document.getElementById('result').innerHTML = '<span style="color:red">Please enter user info and select at least one website.</span>';
+                return;
+            }
+            document.getElementById('result').innerHTML = `<strong>Brute forcing for:</strong> ${userInput}<br><strong>Websites:</strong> ${selected.join(', ')}`;
+            for (const website of selected) {
+                document.getElementById('result').innerHTML += `<br><em>Running brute force for ${website}...</em>`;
+                try {
+                    const output = await runBruteForce(userInput, website);
+                    document.getElementById('result').innerHTML += `<br><span style='color:green'>${output}</span>`;
+                } catch (err) {
+                    document.getElementById('result').innerHTML += `<br><span style='color:red'>Error: ${err}</span>`;
+                }
+            }
+        });
+
+        // This function uses a backend endpoint to run the Python script
+        async function runBruteForce(username, website) {
+            const response = await fetch(`/bruteforce?username=${encodeURIComponent(username)}&website=${encodeURIComponent(website)}`);
+            if (!response.ok) throw new Error(await response.text());
+            return await response.text();
+        }
+    </script>
+</body>
+</html>
